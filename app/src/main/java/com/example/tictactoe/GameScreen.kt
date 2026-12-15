@@ -68,7 +68,12 @@ fun GameContent(
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Board(board = board, onCellClick = onCellClick, modifier = Modifier.weight(1f, fill = false))
+            Board(
+                board = board,
+                isGameOver = isGameOver,
+                onCellClick = onCellClick,
+                modifier = Modifier.weight(1f, fill = false)
+            )
             Spacer(modifier = Modifier.width(32.dp))
             InfoPanel(currentPlayer, winner, isDraw, isGameOver, onPlayAgain)
         }
@@ -80,7 +85,7 @@ fun GameContent(
         ) {
             InfoPanel(currentPlayer, winner, isDraw, isGameOver, onPlayAgain = null)
             Spacer(modifier = Modifier.height(32.dp))
-            Board(board = board, onCellClick = onCellClick)
+            Board(board = board, isGameOver = isGameOver, onCellClick = onCellClick)
             Spacer(modifier = Modifier.height(32.dp))
             // Keep the space even before the game ends, so the board does not jump
             Box(modifier = Modifier.height(56.dp)) {
@@ -151,7 +156,12 @@ fun PlayAgainButton(onClick: () -> Unit) {
 
 // 3 rows of 3 cells on a rounded background
 @Composable
-fun Board(board: List<String>, onCellClick: (Int) -> Unit, modifier: Modifier = Modifier) {
+fun Board(
+    board: List<String>,
+    isGameOver: Boolean,
+    onCellClick: (Int) -> Unit,
+    modifier: Modifier = Modifier
+) {
     Column(
         modifier = modifier
             .aspectRatio(1f)
@@ -164,6 +174,8 @@ fun Board(board: List<String>, onCellClick: (Int) -> Unit, modifier: Modifier = 
                     val index = row * 3 + col
                     Cell(
                         value = board[index],
+                        // Only empty cells in a running game can be tapped
+                        enabled = board[index] == "" && !isGameOver,
                         onClick = { onCellClick(index) },
                         modifier = Modifier.weight(1f)
                     )
@@ -174,13 +186,13 @@ fun Board(board: List<String>, onCellClick: (Int) -> Unit, modifier: Modifier = 
 }
 
 @Composable
-fun Cell(value: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun Cell(value: String, enabled: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .fillMaxSize()
             .padding(6.dp)
             .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(16.dp))
-            .clickable(onClick = onClick),
+            .clickable(enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         if (value != "") {
