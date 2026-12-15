@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Window theme shown while the app starts, before Compose draws.
+         Light here, dark in values-night, so there is no white flash in dark mode. -->
+    <style name="Theme.TicTacToe" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>
