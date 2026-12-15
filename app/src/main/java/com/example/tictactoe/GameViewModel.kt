@@ -32,10 +32,8 @@ class GameViewModel : ViewModel() {
 
         _board[index] = currentPlayer
         winner = findWinner(_board)
+        isDraw = checkDraw(_board)
 
-        if (winner == null && "" !in _board) {
-            isDraw = true
-        }
         if (!isGameOver) {
             currentPlayer = if (currentPlayer == "X") "O" else "X"
         }

@@ -21,3 +21,8 @@ fun findWinner(board: List<String>): String? {
     }
     return null
 }
+
+// A draw: no empty cell is left and nobody has 3 in a line.
+fun checkDraw(board: List<String>): Boolean {
+    return "" !in board && findWinner(board) == null
+}
