@@ -33,4 +33,5 @@ The APK is created at `app/build/outputs/apk/debug/app-debug.apk`.
 - `MainActivity.kt`: sets up Compose with `setContent`.
 - `GameViewModel.kt`: holds the board, current player and result; survives rotation.
 - `GameLogic.kt`: `findWinner()` checks the 8 winning lines.
-- `GameScreen.kt`: the composables (status text, 3x3 board, Play again button).
+- `GameScreen.kt`: the composables (title, status chip, 3x3 board, Play again button). In landscape the board and the info sit side by side.
+- `ui/Theme.kt`: our Material 3 colors (light and dark) and the X / O colors.
