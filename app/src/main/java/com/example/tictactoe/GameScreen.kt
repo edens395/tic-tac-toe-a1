@@ -24,6 +24,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -172,8 +175,12 @@ fun Board(
             Row(modifier = Modifier.weight(1f)) {
                 for (col in 0 until 3) {
                     val index = row * 3 + col
+                    // What TalkBack reads, e.g. "Row 1, column 2: X"
+                    val cellText = if (board[index] == "") stringResource(R.string.empty_cell) else board[index]
+                    val description = stringResource(R.string.cell_description, row + 1, col + 1, cellText)
                     Cell(
                         value = board[index],
+                        description = description,
                         // Only empty cells in a running game can be tapped
                         enabled = board[index] == "" && !isGameOver,
                         onClick = { onCellClick(index) },
@@ -186,18 +193,27 @@ fun Board(
 }
 
 @Composable
-fun Cell(value: String, enabled: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun Cell(
+    value: String,
+    description: String,
+    enabled: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     Box(
         modifier = modifier
             .fillMaxSize()
             .padding(6.dp)
             .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(16.dp))
-            .clickable(enabled = enabled, onClick = onClick),
+            .clickable(enabled = enabled, onClick = onClick)
+            .semantics { contentDescription = description },
         contentAlignment = Alignment.Center
     ) {
         if (value != "") {
             Text(
                 text = value,
+                // The cell description already says X or O, so TalkBack skips this text
+                modifier = Modifier.clearAndSetSemantics { },
                 fontSize = 56.sp,
                 fontWeight = FontWeight.Bold,
                 color = playerColor(value)
