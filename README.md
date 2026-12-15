@@ -9,7 +9,9 @@ Demo video (1-3 minutes): **TODO: add link here**
 ## How to run
 1. Clone the repo and open the folder in Android Studio.
 2. Let Gradle sync (it downloads the Android SDK pieces it needs).
-3. Pick an emulator or a phone and press **Run**.
+3. Pick an emulator or a phone (Android 7.0 / API 24 or newer) and press **Run**.
+
+Requirements: a recent Android Studio and JDK 17 or newer.
 
 From the command line:
 ```
@@ -32,6 +34,6 @@ The APK is created at `app/build/outputs/apk/debug/app-debug.apk`.
 ## Code structure
 - `MainActivity.kt`: sets up Compose with `setContent`.
 - `GameViewModel.kt`: holds the board, current player and result; survives rotation.
-- `GameLogic.kt`: `findWinner()` checks the 8 winning lines.
+- `GameLogic.kt`: `findWinner()` checks the 8 winning lines, `checkDraw()` checks for a full board with no winner.
 - `GameScreen.kt`: the composables (title, status chip, 3x3 board, Play again button). In landscape the board and the info sit side by side.
 - `ui/Theme.kt`: our Material 3 colors (light and dark) and the X / O colors.

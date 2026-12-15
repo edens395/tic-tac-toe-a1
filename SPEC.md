@@ -14,12 +14,20 @@ Two players share one device and take turns tapping the board.
   (all 9 cells full and no winner), and a **Play again** button.
 - **Play again** clears the board and X starts again.
 - Rotating the phone in the middle of a game does not reset the board, the turn or the result.
+  (Android killing the app in the background may reset it; this is accepted.)
+
+## Screen
+- Title, a status label (whose turn, or the result), the board and the Play again button.
+- Portrait: everything in one column. Landscape: the board on the left, the rest on the right,
+  so all of it fits on the screen.
+- Light and dark colors follow the phone setting. X is indigo, O is red.
+- Each cell has a TalkBack description, e.g. "Row 1, column 2: X".
 
 ## Technical decisions
 - One Activity (`MainActivity`) with `setContent { }`. Compose and Material 3 only, no XML layouts.
 - The game state (board, current player, winner) lives in a `ViewModel`, so it survives rotation.
   The UI reads the state and sends taps to the ViewModel (state goes down, events go up).
-- The win/draw check is a plain Kotlin function, separate from the UI.
+- The win and draw checks are plain Kotlin functions (`GameLogic.kt`), separate from the UI.
 
 ## Out of scope
 Playing against the computer, online play, score history, sounds, animations.
