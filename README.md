@@ -4,7 +4,7 @@ Assignment 1, Mobile Application Development (681180), Colman College.
 A two-player Tic Tac Toe game for one Android device, built with Kotlin, Jetpack Compose and Material 3.
 
 ## Screen recording
-Demo video (1-3 minutes): **TODO: add link here**
+Demo video (1-3 minutes): [Watch on Google Drive](https://drive.google.com/file/d/17VjGfdkYCeFp3yUPyBVfHRVwrYhq1Kt9/view?usp=drive_link)
 
 ## How to run
 1. Clone the repo and open the folder in Android Studio.
